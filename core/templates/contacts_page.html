@@ -1,19 +1,37 @@
-<title>Контакты</title>
-<h1>Наши  контакты</h1>
-    <a href="{% url 'main_page' %}">
-        Главная |
-    </a>
+{% extends 'base.html' %}
 
-    <a href="{% url 'catalog_page' %}">
-        Все аниме |
-    </a>
+{% block content %}
 
-    <a href="{% url 'contacts_page' %}">
-        Контакты |
-    </a>
-    
-    <hr>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Anime Site</title>
 
-<h2>Номер телефона: +996 999 221 019</h2>
-<h2>Email: ani_24@gmail.com</h2>
-<h2>Telegram: @ani_24</h2>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'styles/contacts.css' %}">
+</head>
+
+<h1 class="page-title">Контакты</h1>
+
+<div class="contacts">
+    <div class="contact-card">
+        <span>📞</span>
+        <p><strong>Телефон</strong></p>
+        <p>+996 999 221 019</p>
+    </div>
+
+    <div class="contact-card">
+        <span>✉️</span>
+        <p><strong>Email</strong></p>
+        <p>ani_24@gmail.com</p>
+    </div>
+
+    <div class="contact-card">
+        <span>💬</span>
+        <p><strong>Telegram</strong></p>
+        <p>@ani_24</p>
+    </div>
+</div>
+
+{% endblock %}

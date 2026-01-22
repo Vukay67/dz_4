@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Anime Site</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'styles/base.css' %}">
+</head>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">ANI24</div>
+      <nav class="nav">
+        <a href="{% url 'main_page' %}">Главная</a>
+        <a href="{% url 'catalog_page' %}">Все аниме</a>
+        <a href="{% url 'contacts_page' %}">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <hr>
+
+{% block content %}{% endblock %}
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><i>© 2026 RAMENYA</i></p>
+    </div>
+  </footer>

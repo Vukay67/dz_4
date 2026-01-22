@@ -1,23 +1,22 @@
-<title>Все аниме</title>
-<h1>Все аниме</h1>
-    <a href="{% url 'main_page' %}">
-        Главная |
-    </a>
+{% extends 'base.html' %}
 
-    <a href="{% url 'catalog_page' %}">
-        Все аниме |
-    </a>
+{% block content %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Anime Site</title>
 
-    <a href="{% url 'contacts_page' %}">
-        Контакты |
-    </a>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'styles/catalog.css' %}">
+</head>
 
-    <hr>
+<h1 class="page-title">Каталог аниме</h1>
 
-<form action="" method="get">
-    <input width="200" type="text" placeholder="Ввелите называние" name="name">
+<form class="search-form" method="get">
+    <input type="text" placeholder="Введите название" name="name">
     <select name="genres">
-        <option value="" selected>Жанры</option>
+        <option value="">Жанры</option>
         <option value="Экшен">Экшен</option>
         <option value="Приключения">Приключения</option>
         <option value="Комедия">Комедия</option>
@@ -33,13 +32,14 @@
     <button type="submit">Искать</button>
 </form>
 
-{% for item in anime_list %}
-<h2>{{ item.name }} </h2>
-<img src="{{ item.image }}" width="250" height="300">
-<br>
-<br>
-<button>
-  <a href="{% url 'error_page' %}">Смотреть</a>
-</button>
-<hr>
-{% endfor %}
+<div class="catalog">
+    {% for item in anime_list %}
+    <div class="anime-card">
+        <img src="{{ item.image }}" alt="{{ item.name }}">
+        <h2>{{ item.name }}</h2>
+        <a class="watch-btn" href="{% url 'error_page' %}">Смотреть</a>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

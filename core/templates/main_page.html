@@ -1,18 +1,15 @@
-<title>Ani_24</title>
-<h1>Главная страница</h1>
-    <a href="{% url 'main_page' %}">
-        Главная |
-    </a>
+{% extends 'base.html' %}
 
-    <a href="{% url 'catalog_page' %}">
-        Все аниме |
-    </a>
+{% block content %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Anime Site</title>
 
-    <a href="{% url 'contacts_page' %}">
-        Контакты |
-    </a>
-    
-    <hr>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'styles/style_manage_page.css' %}">
+</head>
 
 <form action="" method="get">
     <input width="200" type="text" placeholder="Ввелите называние" name="name">
@@ -79,3 +76,5 @@
 {% endfor %} -->
 
 <p><i><b>Наш топ</b> — истина последней инстанции. Несогласие с ним свидетельствует не о наличии собственного мнения, а о полном и бесповоротном отсутствии вкуса. Попытки спорить здесь выглядят не как дискуссия, а как жалкое стремление оправдать собственную эстетическую несостоятельность. Тем, кто не способен это осознать, разумнее было бы воздержаться от рождение в этом мире.</i></p>
+
+{% endblock %}
